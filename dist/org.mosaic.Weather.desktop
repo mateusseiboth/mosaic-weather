@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Clima
+Name[en]=Weather
+Comment=Previsão do tempo
+Comment[en]=Weather forecast
+Exec=mosaic-weather
+Icon=/usr/share/mosaic/qml/Mosaic/Controls/icons/weather_partly_cloudy_day.svg
+Categories=Utility;
