@@ -30,7 +30,7 @@ Window {
     }
 
     // Desenvolvimento: `--screenshots=<dir>` salva agora, previsão diária,
-    // por hora, lugares, configurações e a busca.
+    // por hora, lugares (e o menu de um lugar), configurações e a busca.
     Timer {
         readonly property string dir: {
             const a = Qt.application.arguments.find(s => s.startsWith("--screenshots="))
@@ -51,6 +51,9 @@ Window {
                 () => save("hourly"),
                 () => home().pivot.goTo(3),
                 () => save("places"),
+                () => home().placeMenu.openFor(1, 260),
+                () => save("placemenu"),
+                () => { home().placeMenu.open = false },
                 () => stack.push(Qt.resolvedUrl("SettingsPage.qml"), { weather: weather }),
                 () => save("settings"),
                 () => { stack.pop(); stack.push(Qt.resolvedUrl("SearchPage.qml"), { weather: weather }) },

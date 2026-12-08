@@ -8,6 +8,7 @@ Page {
 
     property var weather
     property alias pivot: pivot
+    property alias placeMenu: placeMenu
     readonly property var view: weather ? JSON.parse(weather.viewJson || "null") : null
     readonly property var places: weather ? JSON.parse(weather.placesJson || "[]") : []
     readonly property var place: weather ? (places[weather.selected] || null) : null
@@ -20,11 +21,15 @@ Page {
     }
     function expandDay(index) { daily.expanded = index }
 
+    // No tema claro o céu fica esmaecido em branco, para o texto escuro do
+    // tema continuar legível por cima.
+    function themed(sky) { return Theme.light ? Qt.tint(sky, "#b3ffffff") : sky }
+
     Rectangle {
         id: backdrop
         anchors.fill: parent
-        property color topColor: page.view ? page.view.backdrop.top : Theme.background
-        property color bottomColor: page.view ? page.view.backdrop.bottom : Theme.background
+        property color topColor: page.view ? page.themed(page.view.backdrop.top) : Theme.background
+        property color bottomColor: page.view ? page.themed(page.view.backdrop.bottom) : Theme.background
         Behavior on topColor { ColorAnimation { duration: Theme.durationNormal * 3 } }
         Behavior on bottomColor { ColorAnimation { duration: Theme.durationNormal * 3 } }
         gradient: Gradient {
@@ -66,7 +71,8 @@ Page {
     }
 
     AppBar {
-        color: "#cc000000"
+        // Translúcida sobre o céu.
+        color: Theme.light ? "#ccdddddd" : "#cc000000"
         buttons: [
             AppBarButton {
                 icon: "arrow_sync"
