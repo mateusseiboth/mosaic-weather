@@ -2,7 +2,8 @@ import QtQuick
 import Mosaic.Controls
 
 // Menu de contexto de um lugar (tocar e segurar), como no telefone: painel
-// claro logo abaixo do item, o resto da tela escurecido.
+// na cor do texto (claro no tema escuro, escuro no claro) logo abaixo do
+// item, o resto da tela escurecido.
 Item {
     id: menu
 
@@ -46,7 +47,7 @@ Item {
         width: parent.width
         height: items.height + Theme.margin * 2
         y: Math.max(0, Math.min(menu.anchorY, menu.height - height - 64.8))
-        color: "#ffffff"
+        color: Theme.foreground
         MouseArea { anchors.fill: parent }
 
         Column {
@@ -63,7 +64,7 @@ Item {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "definir como padrão"
-                    color: "#000000"
+                    color: Theme.background
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontMediumLarge
                 }
@@ -75,7 +76,7 @@ Item {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "remover"
-                    color: "#000000"
+                    color: Theme.background
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontMediumLarge
                 }
